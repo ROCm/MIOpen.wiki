@@ -1,0 +1,1 @@
+A guide to transition or porting from cuDNN to MIOpen can be found [here](https://github.com/ROCm/ROCm.github.io/blob/master/doc/miopen_porting_guide.pdf).
