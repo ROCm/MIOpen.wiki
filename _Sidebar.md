@@ -1,1 +1,0 @@
-# MIOpen Logger to MIOpenDriver Decoder
