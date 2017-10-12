@@ -18,7 +18,7 @@ workSpaceSize = 97200
 
 The lines of interest are:
   - `xDesc = 100, 3, 32, 32` == < n, c, H, W >
-  - `wDesc = 32, 3, 3, 3` == < k, c, x, y >
+  - `wDesc = 32, 3, 3, 3` == < k, c, y, x >
   - `convDesc = 0, 0, 1, 1, 1, 1` == < p, q, u, v, l, j >
 
 ### Example `miopenConvolutionBackwardData` log:
@@ -41,7 +41,7 @@ workSpaceSize = 345600
 
 The lines of interest are:
   - `dxDesc = 100, 3, 32, 32` == < n, c, H, W >
-  - `wDesc = 32, 3, 3, 3` == < k, c, x, y >
+  - `wDesc = 32, 3, 3, 3` == < k, c, y, x >
   - `convDesc = 0, 0, 1, 1, 1, 1` == < p, q, u, v, l, j >
 
 ### Example `miopenConvolutionBackwardWeights` log:
@@ -65,7 +65,7 @@ workSpaceSize = 345600
 
 The lines of interest are:
   - `xDesc = 100, 3, 32, 32` == < n, c, H, W >
-  - `dwDesc = 32, 3, 3, 3` == < k, c, x, y >
+  - `dwDesc = 32, 3, 3, 3` == < k, c, y, x >
   - `convDesc = 0, 0, 1, 1, 1, 1` == < p, q, u, v, l, j >
 
 Once the values `n, c, H, W, k, x, y, p, q, l, j` have been extracted from the log as shown above, they can be plugged into the `MIOpenDriver conv` command line.
