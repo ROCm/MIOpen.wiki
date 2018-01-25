@@ -69,3 +69,37 @@ The lines of interest are:
   - `convDesc = 0, 0, 1, 1, 1, 1` == < p, q, u, v, l, j >
 
 Once the values `n, c, H, W, k, x, y, p, q, l, j` have been extracted from the log as shown above, they can be plugged into the `MIOpenDriver conv` command line.
+
+### Example `miopenRNNForwardTraining` log:
+
+```
+miopenStatus_t miopenRNNForwardTraining(miopenHandle_t, miopenRNNDescriptor_t, int, miopenTensorDescriptor**, const void*, miopenTensorDescriptor_t, const void*, miopenTensorDescriptor_t, const void*,                      miopenTensorDescriptor_t, const void*, miopenTensorDescriptor**, void*, miopenTensorDescriptor_t, void*, miopenTensorDescriptor_t, void*, void*, size_t, void*, size_t){
+rnnDesc = 512, 3, 4, 6, 2, 1, 0, 0, 0,
+sequenceLen = 10
+xDesc = 0x22ebcf0
+x = 0x7f8ef3a0a140
+hxDesc = 6, 4, 512
+hx = 0x7f8ef3a086f0
+cxDesc = 6, 4, 512
+cx = 0x23be8b0
+wDesc = 4608, 4096
+w = 0x7f8ef3a054e0
+yDesc = 0x7f8ef3a62980
+y = 0x7f8ef3a08500
+hyDesc = 6, 4, 512
+hy = 0x23beaa0
+cyDesc = 6, 4, 512
+cy = 0x23bec90
+}
+```
+
+The lines of interest are:
+  - `xDesc` is an array of tensor descriptors
+  - `rnnDesc = 512, 3, 4, 6, 2, 1, 0, 0, 0,` == < hiddenSize, nlayers, nHiddenTensorsPerLayer, workspaceScale, rnnMode, dirMode, algoMode, inputMode, biasMode  >
+  - `hxDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
+  - `cxDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
+  - `wDesc` is a weights tensor descriptor, which is calculated by MIOpen
+  - `hyDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
+  - `cyDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
+
+xDescMax is the largest first dimension of the xDesc tensor descriptor array
