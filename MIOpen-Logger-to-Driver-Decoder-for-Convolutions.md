@@ -102,6 +102,6 @@ The lines of interest are:
   - `hyDesc = 3, 4, 512` == < nlayersTensor, xDescMaxFirstDim, hiddenSize >
   - `cyDesc = 3, 4, 512` == < nlayersTensor, xDescMaxFirstDim, hiddenSize >
 
-`xDescMaxFirstDim` is the largest first dimension of the `xDesc` tensor descriptor array.
+xDescMaxFirstDim is the largest first dimension of the `xDesc` tensor descriptor array.
 
 `nlayersTensor` equals twice to `nlayers` if the `dirMode` is bidirectional.
