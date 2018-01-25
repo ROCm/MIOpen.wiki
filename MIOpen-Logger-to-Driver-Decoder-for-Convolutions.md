@@ -103,4 +103,5 @@ The lines of interest are:
   - `cyDesc = 3, 4, 512` == < nlayersTensor, xDescMax, hiddenSize >
 
 xDescMax is the largest first dimension of the xDesc tensor descriptor array.
+
 nlayersTensor equals twice to nlayers if the dirMode is bidirectional.
