@@ -30,9 +30,9 @@ The lines of interest are:
   - `hyDesc = 3, 4, 512` == < nlayersTensor, xDescMaxFirstDim, hiddenSize >
   - `cyDesc = 3, 4, 512` == < nlayersTensor, xDescMaxFirstDim, hiddenSize >
 
-`xDescMaxFirstDim` is the largest first dimension of the `xDesc` tensor descriptor array.
+`xDescMaxFirstDim` must equal the largest first dimension of the `xDesc` tensor descriptor array.
 
-`nlayersTensor` equals twice to `nlayers` if the `dirMode` is bidirectional.
+`nlayersTensor` equals to `nlayers` if the `dirMode` is unidirectional and twice to `nlayers` if the `dirMode` is bidirectional.
 
 ### Example `miopenRNNBackwardData` log:
   
@@ -67,9 +67,9 @@ The lines of interest are:
   - `hxDesc = 3, 4, 512` == < nlayersTensor , xDescMaxFirstDim, hiddenSize >
   - `cxDesc = 3, 4, 512` == < nlayersTensor , xDescMaxFirstDim, hiddenSize >
 
-`xDescMaxFirstDim` is the largest first dimension of the `xDesc` tensor descriptor array.
+`xDescMaxFirstDim` must equal the largest first dimension of the `xDesc` tensor descriptor array.
 
-`nlayersTensor` equals twice to `nlayers` if the `dirMode` is bidirectional.
+`nlayersTensor` equals to `nlayers` if the `dirMode` is unidirectional and twice to `nlayers` if the `dirMode` is bidirectional.
 
 ### Example `miopenRNNBackwardWeights` log:
 
@@ -98,6 +98,6 @@ The lines of interest are:
 - `hxDesc = 3, 4, 512` == < nlayersTensor , xDescMaxFirstDim, hiddenSize >
 - `dwDesc` is a weights tensor descriptor
 
-`xDescMaxFirstDim` is the largest first dimension of the `xDesc` tensor descriptor array.
+`xDescMaxFirstDim` must equal the largest first dimension of the `xDesc` tensor descriptor array.
 
-`nlayersTensor` equals twice to `nlayers` if the `dirMode` is bidirectional. 
+`nlayersTensor` equals to `nlayers` if the `dirMode` is unidirectional and twice to `nlayers` if the `dirMode` is bidirectional.
