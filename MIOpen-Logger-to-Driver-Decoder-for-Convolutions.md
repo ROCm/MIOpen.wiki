@@ -95,11 +95,12 @@ cy = 0x23bec90
 
 The lines of interest are:
   - `xDesc` is an array of tensor descriptors
-  - `rnnDesc = 512, 3, 4, 6, 2, 1, 0, 0, 0,` == < hiddenSize, nlayers, nHiddenTensorsPerLayer, workspaceScale, rnnMode, dirMode, algoMode, inputMode, biasMode  >
-  - `hxDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
-  - `cxDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
+  - `rnnDesc = 512, 3, 4, 6, 2, 0, 0, 0, 0,` == < hiddenSize, nlayers, nHiddenTensorsPerLayer, workspaceScale, rnnMode, dirMode, algoMode, inputMode, biasMode  >
+  - `hxDesc = 3, 4, 512` == < nlayersTensor, xDescMax, hiddenSize >
+  - `cxDesc = 3, 4, 512` == < nlayersTensor, xDescMax, hiddenSize >
   - `wDesc` is a weights tensor descriptor, which is calculated by MIOpen
-  - `hyDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
-  - `cyDesc = 6, 4, 512` == < nlayers, xDescMax, hiddenSize >
+  - `hyDesc = 3, 4, 512` == < nlayersTensor, xDescMax, hiddenSize >
+  - `cyDesc = 3, 4, 512` == < nlayersTensor, xDescMax, hiddenSize >
 
-xDescMax is the largest first dimension of the xDesc tensor descriptor array
+xDescMax is the largest first dimension of the xDesc tensor descriptor array.
+nlayersTensor equals twice to nlayers if the dirMode is bidirectional.
