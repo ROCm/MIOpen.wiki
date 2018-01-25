@@ -104,7 +104,7 @@ The lines of interest are:
 
 xDescMaxFirstDim is the largest first dimension of the `xDesc` tensor descriptor array.
 
-`nlayersTensor` equals twice to `nlayers` if the `dirMode` is bidirectional.
+nlayersTensor equals twice to `nlayers` if the `dirMode` is bidirectional.
 
 ### Example `miopenRNNBackwardData` log:
   
@@ -141,7 +141,7 @@ The lines of interest are:
 
 xDescMaxFirstDim is the largest first dimension of the `xDesc` tensor descriptor array.
 
-`nlayersTensor` equals twice to `nlayers` if the `dirMode` is bidirectional.
+nlayersTensor equals twice to `nlayers` if the `dirMode` is bidirectional.
 
 ### Example `miopenRNNBackwardWeights` log:
 
@@ -168,4 +168,8 @@ The lines of interest are:
 - `rnnDesc = 512, 3, 4, 6, 2, 1, 0, 0, 0,` == < hiddenSize, nlayers, nHiddenTensorsPerLayer, workspaceScale, rnnMode, dirMode, algoMode, inputMode, biasMode  >
 - `xDesc` is an array of tensor descriptors
 - `hxDesc = 3, 4, 512` == < nlayersTensor , xDescMaxFirstDim, hiddenSize >
-- `dwDesc` is a weights tensor descriptor 
+- `dwDesc` is a weights tensor descriptor
+
+xDescMaxFirstDim is the largest first dimension of the `xDesc` tensor descriptor array.
+
+nlayersTensor equals twice to `nlayers` if the `dirMode` is bidirectional. 
