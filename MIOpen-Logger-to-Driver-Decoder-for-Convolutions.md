@@ -74,22 +74,22 @@ Once the values `n, c, H, W, k, x, y, p, q, l, j` have been extracted from the l
 
 ```
 miopenStatus_t miopenRNNForwardTraining(miopenHandle_t, miopenRNNDescriptor_t, int, miopenTensorDescriptor**, const void*, miopenTensorDescriptor_t, const void*, miopenTensorDescriptor_t, const void*,                      miopenTensorDescriptor_t, const void*, miopenTensorDescriptor**, void*, miopenTensorDescriptor_t, void*, miopenTensorDescriptor_t, void*, void*, size_t, void*, size_t){
-rnnDesc = 512, 3, 4, 6, 2, 1, 0, 0, 0,
+rnnDesc = 512, 3, 4, 6, 2, 0, 0, 0, 0,
 sequenceLen = 10
-xDesc = 0x22ebcf0
-x = 0x7f8ef3a0a140
-hxDesc = 6, 4, 512
-hx = 0x7f8ef3a086f0
-cxDesc = 6, 4, 512
-cx = 0x23be8b0
-wDesc = 4608, 4096
-w = 0x7f8ef3a054e0
-yDesc = 0x7f8ef3a62980
-y = 0x7f8ef3a08500
-hyDesc = 6, 4, 512
-hy = 0x23beaa0
-cyDesc = 6, 4, 512
-cy = 0x23bec90
+xDesc = 0xe0d1c0
+x = 0xe05a80
+hxDesc = 3, 4, 512
+hx = 0xdff280
+cxDesc = 3, 4, 512
+cx = 0xdff470
+wDesc = 3584, 2048
+w = 0xdfa690
+yDesc = 0xdd2630
+y = 0xdfac40
+hyDesc = 3, 4, 512
+hy = 0xdff660
+cyDesc = 3, 4, 512
+cy = 0xdff850
 }
 ```
 
