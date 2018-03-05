@@ -24,6 +24,7 @@ cy = 0xdff850
 The lines of interest are:
   - `xDesc` is an array of tensor descriptors
   - `rnnDesc = 512, 3, 4, 6, 2, 0, 0, 0, 0,` == < hiddenSize, nlayers, nHiddenTensorsPerLayer, workspaceScale, rnnMode, dirMode, algoMode, inputMode, biasMode  >
+([Link to a description of the modes.](https://rocmsoftwareplatform.github.io/MIOpen/doc/html/rnn.html))
   - `hxDesc = 3, 4, 512` == < nlayersTensor, xDescMaxFirstDim, hiddenSize >
   - `cxDesc = 3, 4, 512` == < nlayersTensor, xDescMaxFirstDim, hiddenSize >
   - `wDesc` is a weights tensor descriptor, which is calculated by MIOpen
@@ -59,6 +60,7 @@ cx = 0xdff470
 
 The lines of interest are:
   - `rnnDesc = 512, 3, 4, 6, 2, 1, 0, 0, 0,` == < hiddenSize, nlayers, nHiddenTensorsPerLayer, workspaceScale, rnnMode, dirMode, algoMode, inputMode, biasMode  >
+([Link to a description of the modes.](https://rocmsoftwareplatform.github.io/MIOpen/doc/html/rnn.html))
   - `yDesc` is an array of tensor descriptors
   - `dyDesc` is an array of fully packed tensor descriptors associated with the output from each time step
   - `dhyDesc = 3, 4, 512` == < nlayersTensor , xDescMaxFirstDim, hiddenSize >
@@ -94,6 +96,7 @@ reserveSpaceNumBytes = 2064384
 
 The lines of interest are:
 - `rnnDesc = 512, 3, 4, 6, 2, 1, 0, 0, 0,` == < hiddenSize, nlayers, nHiddenTensorsPerLayer, workspaceScale, rnnMode, dirMode, algoMode, inputMode, biasMode  >
+([Link to a description of the modes.](https://rocmsoftwareplatform.github.io/MIOpen/doc/html/rnn.html))
 - `xDesc` is an array of tensor descriptors
 - `hxDesc = 3, 4, 512` == < nlayersTensor , xDescMaxFirstDim, hiddenSize >
 - `dwDesc` is a weights tensor descriptor
