@@ -27,3 +27,5 @@ The lines of interest are:
 ```
 ./bin/MIOpenDriver bnorm -F 1 -n 2 -c 4 -H 2 -W 2 -m 1 -s 1 -r 1
 ```
+
+To run in 16-bit floating point precision replace ```bnorm``` with ```bnormfp16```
