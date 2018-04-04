@@ -69,3 +69,5 @@ The lines of interest are:
   - `convDesc = 0, 0, 1, 1, 1, 1` == < p, q, u, v, l, j >
 
 Once the values `n, c, H, W, k, x, y, p, q, l, j` have been extracted from the log as shown above, they can be plugged into the `MIOpenDriver conv` command line.
+
+To run in 16-bit floating point precision replace ```conv``` with ```convfp16```
