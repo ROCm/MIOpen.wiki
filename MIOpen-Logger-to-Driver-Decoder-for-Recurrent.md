@@ -104,3 +104,5 @@ The lines of interest are:
 `xDescMaxFirstDim` must equal the largest first dimension of the `xDesc` tensor descriptor array.
 
 `nlayersTensor` equals to `nlayers` if the `dirMode` is unidirectional and twice to `nlayers` if the `dirMode` is bidirectional.
+
+Currently, 16-bit floating point is not available for MIOpen's RNN.
