@@ -41,3 +41,5 @@ The lines of interest are:
   - `poolDesc = miopenPoolingMax, 3, 3, 0, 0, 1, 1` == < m, x, y, p, q, u, v >
 
 Once the values `n, c, H, W, m, x, y, p, q, u, v` have been extracted from the log as shown above, they can be plugged into the `MIOpenDriver pool` command line.
+
+To run in 16-bit floating point precision replace ```pool``` with ```poolfp16```
