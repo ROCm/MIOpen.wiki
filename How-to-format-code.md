@@ -11,7 +11,11 @@ find . -iname '*.h' \
 | grep -v -E '(build/)|(install/)' \
 | xargs -n 1 -P $(nproc) -t clang-format-3.8 -style=file -i 2>/dev/null
 ```
+The script reformats source files, when necessary. Please do not forget to commit reformatted source files after that.
+
 Note:
 `| grep -v -E '(build/)|(install/)'` is used to avoid formatting within `src/build/` and `src/install/` (I use these for building etc.); please fix this line according to your needs.
+
+
 
 --atamazov
