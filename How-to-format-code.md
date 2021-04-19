@@ -1,4 +1,4 @@
-Run this script from `src/` after each edit to avoid formatting failures:
+Run this script from the root of MIOpen tree prior committing your edits to avoid formatting failures:
 ```bash
 #!/bin/bash
 find . -iname '*.h' \
@@ -14,7 +14,7 @@ find . -iname '*.h' \
 The script reformats source files, when necessary. Please do not forget to commit reformatted source files after that.
 
 Note:
-`| grep -v -E '(build/)|(install/)'` is used to avoid formatting within `src/build/` and `src/install/` (I use these for building etc.); please fix this line according to your needs.
+`| grep -v -E '(build/)|(install/)'` is used to avoid formatting within `./build/` and `./install/` (I use these for building etc.); please fix this line according to your needs.
 
 
 
