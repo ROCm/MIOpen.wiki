@@ -1,4 +1,4 @@
-Run this script from the root of MIOpen tree prior committing your edits to avoid formatting failures:
+Run this script from the root of MIOpen tree (where the [.clang-format](https://github.com/ROCmSoftwarePlatform/MIOpen/blob/5ee21784e3671c1edda336e75c540e69b6c4c36a/.clang-format) file resides) prior committing your edits to avoid formatting failures:
 ```bash
 #!/bin/bash
 find . -iname '*.h' \
