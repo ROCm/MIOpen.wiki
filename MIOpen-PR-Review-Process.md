@@ -3,7 +3,18 @@ To ensure the quality of the MIOpen code base, the MIOpen team has established a
 ## Creating a Pull Request
 No changes are allowed to be directly committed to the develop branch of the MIOpen repository. All developers are required to develop their change sets on a separate branch and then create a pull request (PR) to merge their changes into the develop branch.
 
-Once a PR has been created, developer must choose two reviewers to review the changes made. The first reviewer should be a technical expert in the portion of the library that the changes are being made in. You can find a list of these experts in [MIOpen Issue #789](https://github.com/ROCmSoftwarePlatform/MIOpen/issues/789). The second reviewer should be a peer reviewer. This reviewer can be any other MIOpen developer.
+Once a PR has been created, a developer must choose two reviewers to review the changes made. The first reviewer should be a technical expert in the portion of the library that the changes are being made in. You can find a list of these experts in [MIOpen Issue #789](https://github.com/ROCmSoftwarePlatform/MIOpen/issues/789). The second reviewer should be a peer reviewer. This reviewer can be any other MIOpen developer.
+
+## Responsibility of Author
+The code author is responsible for:
+ * Writing clear, well documented code
+ * Meeting expectations of code quality
+ * Verifying that the changes do not break current functionality
+ * Writing tests to ensure code coverage
+ * Report on the impact to performance
+
+## Responsibility of the Reviewer
+Each reviewer is responsible for verifying that the changes are clearly written in keeping with the coding styles of the library, are documented in a way that future developers will be able to understand the intent of the added functionality, and will maintain or improve the overall quality of the codebase.
 
 ## Passing CI
 The most critical component of the PR process is the CI testing. All PRs must pass the CI in order to be considered for merger. Reviewers may choose to defer their review until the CI testing has passed. 
