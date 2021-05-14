@@ -6,7 +6,7 @@ No changes are allowed to be directly committed to the develop branch of the MIO
 Once a PR has been created, a developer must choose two reviewers to review the changes made. The first reviewer should be a technical expert in the portion of the library that the changes are being made in. You can find a list of these experts in [MIOpen Issue #789](https://github.com/ROCmSoftwarePlatform/MIOpen/issues/789). The second reviewer should be a peer reviewer. This reviewer can be any other MIOpen developer.
 
 ## Responsibility of Author
-The code author is responsible for:
+The author of a PR is responsible for:
  * Writing clear, well documented code
  * Meeting expectations of code quality
  * Verifying that the changes do not break current functionality
