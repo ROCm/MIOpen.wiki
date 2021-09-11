@@ -1,0 +1,1 @@
+https://github.com/ROCmSoftwarePlatform/MIOpen/issues/1092
