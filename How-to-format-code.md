@@ -9,7 +9,7 @@ find . -iname '*.h' \
     -o -iname '*.cpp.in' \
     -o -iname '*.cl' \
 | grep -v -E '(build/)|(install/)' \
-| xargs -n 1 -P $(nproc) -t clang-format-3.8 -style=file -i 2>/dev/null
+| xargs -n 1 -P $(nproc) -I{} -t clang-format-10 -style=file {} -i 2>/dev/null
 ```
 The script reformats source files, when necessary. Please do not forget to commit reformatted source files after that.
 
