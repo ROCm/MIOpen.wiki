@@ -1,0 +1,1 @@
+[Structured overview of MIOpen ctest design. By @atamazov](https://github.com/ROCmSoftwarePlatform/MIOpen/issues/1576#issuecomment-1156983158)
