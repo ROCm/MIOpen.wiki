@@ -1,6 +1,8 @@
 1. change commit hash in requirement.txt for the particular library you want to update.
 
-1. re-build the docker to create a new image. 
+1. re-build the docker to create a new image from MIOpen's root directory. 
+    
+       eg: ~/MIOpen$ docker build -t your-docker-miopen-image .
 
 1. Push that docker image created in step 2 to docker hub. You need dockerhub account. If you do not have one. Ask someone in the team who has one to push the new image for you. 
 
