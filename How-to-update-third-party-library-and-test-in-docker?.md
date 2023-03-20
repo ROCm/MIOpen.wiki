@@ -1,7 +1,6 @@
 1. change commit hash in requirement.txt for the particular library you want to update.
 
-1. re-build the docker to create a new image. Push that docker to docker hub. You need dockerhub account. 
-1. 	If you do not have one. Ask someone in the team who has one to push the new image for you. 
+1. re-build the docker to create a new image. Push that docker to docker hub. You need dockerhub account. If you do not have one. Ask someone in the team who has one to push the new image for you. 
 
 1. wait till the docker is completely pushed to docker hub. 
 
