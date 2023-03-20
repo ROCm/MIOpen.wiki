@@ -19,7 +19,7 @@
 1. scroll to end till you see DOCKER_IMAGE_OVERRIDE
 
 1. paste the docker image name you created. 
- 	eg: rocm/miopen:bg_lwpmiopen-20-ck
+ 	eg: **rocm/miopen:bg_lwpmiopen-20-ck**
 
 1. Click Build
 
