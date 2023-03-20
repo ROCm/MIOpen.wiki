@@ -1,6 +1,6 @@
 1. change commit hash in requirement.txt for the particular library you want to update.
 
-1. re-build the docker to create a new image from MIOpen's root directory. 
+1. re-build the docker to create a new image from MIOpen's root directory. You can name your docker any thing you want except for ci (rocm/miopen:ci) since this name is reserved for MIOpen's continuous integration (CI) process.
     
        eg: ~/MIOpen$ docker build -t your-docker-miopen-image .
 
