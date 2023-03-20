@@ -4,7 +4,7 @@
     
        eg: ~/MIOpen$ docker build -t your-docker-miopen-image .
 
-1. Push that docker image created in step 2 to docker hub. You need dockerhub account. If you do not have one. Ask someone in the team who has one to push the new image for you. 
+1. Push that docker image created in step (2) to docker hub. You need dockerhub account. If you do not have one. Ask someone in the team who has one to push the new image for you. 
 
 1. wait till the docker is completely pushed to docker hub. 
 
