@@ -6,7 +6,7 @@
 
 1. Push that docker image created in step (2) to docker hub. You need dockerhub account. If you do not have one. Ask someone in the team who has one to push the new image for you. 
 
-1. wait till the docker is completely pushed to docker hub. 
+1. wait till the docker is completely pushed to docker hub. You can view your recently pushed docker on https://hub.docker.com/r/rocm/miopen/tags. 
 
 1. Go to http://micimaster.amd.com/job/MLLibs/job/MIOpen/
 
