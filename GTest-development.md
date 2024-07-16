@@ -8,13 +8,13 @@ This is a list of recommendations for GTests development (either fixing current 
   ```
   
   TEST_TYPE = {_Smoke|Full|Perf_}<br />
-  - `Smoke` is for small set of short runnning tests quickly verifying basic functionality
+  - `Smoke` is for small set of short running tests quickly verifying basic functionality
   - `Full` is for the main set of tests
   - `Perf` is for dedicated performance tests
   
   TESTSUITE_NAME = [HW_TYPE]\_[NAME]\_[DATATYPE]<br />
   HW_TYPE = {_CPU|GPU_}<br />
-  - `CPU` is for the tests which do not requir GPU and do not verify kernels
+  - `CPU` is for the tests which do not require GPU and do not verify kernels
   
   DATATYPE = {_FP8..64|I32|I8|NONE_}<br />
   - `NONE` is for the tests which are datatype agnostic - usually with `CPU` prefix, like db tests or similar
@@ -70,7 +70,7 @@ This is a list of recommendations for GTests development (either fixing current 
   For example, right now 198 AddLayerNorm tests take around 20s to skip, but if we move skip routine at the beginning of the `SetUp`, it takes 1ms.
 
 * Do not use headers if there is no intention to include it into multiple cpp files.
-  Use anonymous namespase for all the helper functions in cpp file.
+  Use anonymous namespace for all the helper functions in cpp file.
 
 * Appropriately use `testing::Values`, `testing::ValuesIn`, etc.
   See https://google.github.io/googletest/reference/testing.html#param-generators
