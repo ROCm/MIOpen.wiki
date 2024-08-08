@@ -1,6 +1,6 @@
 This is a list of recommendations for GTests development (either fixing current tests or writing new tests and porting from the old test infrastructure).
 
-* Test naming convention:
+* <a name="naming">Test naming convention</a>:
   
   ```
   TEST_P([TESTSUITE_NAME], [TEST_INFO])
@@ -39,7 +39,8 @@ This is a list of recommendations for GTests development (either fixing current 
   Full/GPU_Mha_fwd_FP32.Test/10
   ```
 
-* All the test parameters must have an appropriate test name generator:
+* <a name="printing">All the test parameters must have an appropriate test name generator</a>:
+
   Either by the `operator<<`
   ```
   friend std::ostream& operator<<(std::ostream& os, const TestCaseType& tc) {
@@ -54,34 +55,34 @@ This is a list of recommendations for GTests development (either fixing current 
   ```
   See https://google.github.io/googletest/advanced.html#specifying-names-for-value-parameterized-test-parameters
 
-* All the tests must not use env variables to adjust it's state.
+* <a name="env">All the tests must not use env variables to adjust it's state</a>.
   Separated test must be created with appropriate naming instead of using env variables.
 
-* TestSuite/TestCase must detect compatible HW and automatically skip non-compatible.
+* <a name="hw-skip">TestSuite/TestCase must detect compatible HW and automatically skip non-compatible</a>.
   See [#2675](https://github.com/ROCm/MIOpen/issues/2675) and [#2605](https://github.com/ROCm/MIOpen/pull/2605)
 
-* Use `EXPECT_` macro for non-fatal checks.
+* <a name="expect">Use `EXPECT_` macro for non-fatal checks</a>.
   For the cases when we want to continue the test even if the check failed (for example, various numeric checks).
 
-* Use `ASSERT_` macro for fatal check. 
+* <a name="assert">Use `ASSERT_` macro for fatal check</a>. 
   For the cases when we can't continue the test execution or the test execution does not make sense (for example, failed handle creation).
 
-* Exit from the test as early as possible.
+* <a name="early-skip">Exit from the test as early as possible</a>.
   Any test skipping functionality must reside in `void SetUp() override`.
   For example, right now 198 AddLayerNorm tests take around 20s to skip, but if we move skip routine at the beginning of the `SetUp`, it takes 1ms.
 
-* Do not use headers if there is no intention to include it into multiple cpp files.
+* <a name="hdr">Do not use headers if there is no intention to include it into multiple cpp files</a>.
   Use anonymous namespace for all the helper functions in cpp file.
 
-* Appropriately use `testing::Values`, `testing::ValuesIn`, etc.
+* <a name="cases">Appropriately use `testing::Values`, `testing::ValuesIn`, etc</a>.
   See https://google.github.io/googletest/reference/testing.html#param-generators
 
-* Use EXPECT_PRED* instead of EXPECT_TRUE if possible.
+* <a name="pred">Use EXPECT_PRED* instead of EXPECT_TRUE if possible</a>.
   See https://google.github.io/googletest/reference/assertions.html#predicates
 
-* Use testsuite shared resources as much as possible.
+* <a name="sharing">Use testsuite shared resources as much as possible</a>.
   See https://google.github.io/googletest/advanced.html#sharing-resources-between-tests-in-the-same-test-suite <br />
   **NOTE: If your test fixture defines SetUpTestSuite() or TearDownTestSuite() they must be declared public rather than protected in order to use TEST_P.**
 
-* Reset PRNG everywhere to make the tests order-agnostic: `void SetUp() override{ prng::reset_seed(); ... }`
-* Reset internal envronment values.
+* <a name="prng">Reset PRNG everywhere to make the tests order-agnostic</a>: `void SetUp() override{ prng::reset_seed(); ... }`
+* <a name="state">Reset internal environment values</a>.
