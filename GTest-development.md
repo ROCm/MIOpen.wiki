@@ -1,5 +1,7 @@
 This is a list of recommendations for GTests development (either fixing current tests or writing new tests and porting from the old test infrastructure).
 
+* [Naming](#naming)
+
 * <a name="naming">Test naming convention</a>:
   
   ```
