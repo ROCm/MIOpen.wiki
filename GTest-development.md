@@ -11,7 +11,6 @@ This is a list of recommendations for GTests development (either fixing current 
   - `Smoke` is for small set of short running tests quickly verifying basic functionality
   - `Full` is for the main set of tests
   - `Perf` is for dedicated performance tests
-  - `Unit` is for unit tests
   
   TESTSUITE_NAME = [HW_TYPE]\_[NAME]\_[DATATYPE]<br />
   HW_TYPE = {_CPU|GPU_}<br />
