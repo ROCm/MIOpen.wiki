@@ -17,7 +17,7 @@ This is a list of recommendations for GTests development (either fixing current 
   - `CPU` is for the tests which do not require GPU and do not verify kernels
   
   DATATYPE = {_FP8..64|BFP16|BFP8|I64|I32|I16|I8|NONE_}<br />
-  - `NONE` is for the tests which are datatype agnostic - usually with `CPU` prefix, like db tests or similar
+  - `NONE` is for the tests which are datatype agnostic, they must have `CPU` prefix, like db tests or similar
   
   NAME = {_ALGORITHM_DIRECTION|AnyOtherTestNamePattern_}<br />
   TEST_INFO = {_Test|Regression|AnyOtherAdditionalTestInfo_}<br />
