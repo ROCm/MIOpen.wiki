@@ -2,7 +2,7 @@
 1) Go to machine that failed. It usually is http://micimaster.amd.com/computer/{machine-name} eg: 
 http://micimaster.amd.com/computer/ctr2-mlse-smc-alola-s98-4/
  
-2) click Mark this node temporarily offline
+2) click "Mark this node temporarily offline"
  
 3) 
 	- place link to PR
