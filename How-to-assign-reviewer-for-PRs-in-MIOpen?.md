@@ -1,6 +1,6 @@
 Solvers/Invokers:
 -----------------
-	Artem @atamazov  /Jehandad @JehandadKhan  Vasilii @DrizztDoUrden
+	Vasilii @DrizztDoUrden /Evgenii @averinevg
 
 Composable Kernels + Solvers:
 -------------------------------
@@ -16,11 +16,11 @@ Winograd + Solvers:
 
 Databases: (Find, Perf, kernel cache)
 -------------------------------------
-	Jehandad @JehandadKhan  /Artem @atamazov  Vasilii @DrizztDoUrden
+	Vasilii @DrizztDoUrden
 
 API/Handle/Kernel invocation:
 -----------------------------
-	Jehandad @JehandadKhan  /Artem @atamazov  Vasilii @DrizztDoUrden
+	Vasilii @DrizztDoUrden /Evgenii @averinevg
 
 Batchnorm
 -----------
