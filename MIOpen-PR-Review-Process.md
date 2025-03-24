@@ -3,7 +3,7 @@ To ensure the quality of the MIOpen code base, the MIOpen team has established a
 ## Creating a Pull Request
 No changes are allowed to be directly committed to the develop branch of the MIOpen repository. All developers are required to develop their change sets on a separate branch and then create a pull request (PR) to merge their changes into the develop branch.
 
-Once a PR has been created, a developer must choose two reviewers to review the changes made. The first reviewer should be a technical expert in the portion of the library that the changes are being made in. You can find a list of these experts in [MIOpen Issue #789](https://github.com/ROCmSoftwarePlatform/MIOpen/issues/789). The second reviewer should be a peer reviewer. This reviewer can be any other MIOpen developer.
+Once a PR has been created, a developer must choose two reviewers to review the changes made. The first reviewer should be a technical expert in the portion of the library that the changes are being made in. You can find a list of these experts [here](https://github.com/ROCm/MIOpen/wiki/How-to-assign-reviewer-for-PRs-in-MIOpen%3F). The second reviewer should be a peer reviewer. This reviewer can be any other MIOpen developer.
 
 ## Responsibility of Author
 The author of a PR is responsible for:
