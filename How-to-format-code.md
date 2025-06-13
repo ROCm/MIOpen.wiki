@@ -1,6 +1,4 @@
-*Update 10012022*: clang-format-10 has been updated to clang-format-12
-
-Run this script from the root of MIOpen tree (where the [.clang-format](https://github.com/ROCmSoftwarePlatform/MIOpen/blob/5ee21784e3671c1edda336e75c540e69b6c4c36a/.clang-format) file resides) prior committing your edits to avoid formatting failures:
+Run this script from the root of MIOpen tree (where the [.clang-format](https://github.com/ROCm/MIOpen/blob/develop/.clang-format) file resides) prior committing your edits to avoid formatting failures:
 ```bash
 CLANG_FORMAT='clang-format-12'
 if ! command -v $CLANG_FORMAT 2>&1 /dev/null
@@ -22,7 +20,4 @@ find . -iname '*.h' \
 The script reformats source files, when necessary. Please do not forget to commit reformatted source files after that.
 
 Note:
-`| grep -v -E '(build/)|(install/)'` is used to avoid formatting within `./build/` and `./install/` (I use these for building etc.); please fix this line according to your needs.
-
-
---atamazov
+`| grep -v -E '(build/)|(install/)'` is used to avoid formatting within `./build/` and `./install/`; please fix this line according to your needs.
