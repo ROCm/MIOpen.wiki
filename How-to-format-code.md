@@ -1,3 +1,10 @@
+## Format via make commands
+There are now two make commands in the repo that can help with formatting.
+
+`make check_format`: this will check your format and output an error if something is incorrectly formatted.  **Does not make changes**  
+`make format`: this will format any files that are incorrectly formatted automatically. **Makes Changes**
+
+## Format Via External Script
 Run this script from the root of MIOpen tree (where the [.clang-format](https://github.com/ROCm/MIOpen/blob/develop/.clang-format) file resides) prior committing your edits to avoid formatting failures:
 ```bash
 CLANG_FORMAT='clang-format-12'
