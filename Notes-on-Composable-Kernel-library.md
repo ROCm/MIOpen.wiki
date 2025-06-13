@@ -14,7 +14,7 @@ At some point, the `CK` [repository](https://github.com/ROCm/composable_kernel) 
 
 # Current Status
 
-We are currently working on standardizing the naming if all three `CK` libraries and separating their support code by placing related functions into distinct namespaces ([PR#3749](https://github.com/ROCm/MIOpen/pull/3749)). These libraries are now referred to as `Static CK` or `static_ck` (the earliest one), `Legacy CK` or `legacy_ck` (the later one), and `CK` (the modern version), respectively.
+We are currently working on standardizing the naming of all three `CK` libraries and separating their support code by placing related functions into distinct namespaces ([PR#3749](https://github.com/ROCm/MIOpen/pull/3749)). These libraries are now referred to as `Static CK` or `static_ck` (the earliest one), `Legacy CK` or `legacy_ck` (the later one), and `CK` (the modern version), respectively.
 
 ## Usage of Libraries in MIOpen
 
