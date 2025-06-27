@@ -14,10 +14,10 @@ At some point, the `CK` [repository](https://github.com/ROCm/composable_kernel) 
 
 # Current Status
 
-We are currently working on standardizing the naming of all three `CK` libraries and separating their support code by placing related functions into distinct namespaces ([PR#3749](https://github.com/ROCm/MIOpen/pull/3749)). These libraries are now referred to as `Static CK` or `static_ck` (the earliest one), `Legacy CK` or `legacy_ck` (the later one), and `CK` (the modern version), respectively.
+We are currently working on standardizing the naming of all three `CK` libraries and separating their support code by placing related functions into distinct namespaces ([PR#3749](https://github.com/ROCm/MIOpen/pull/3749)). The `src/composable_kernel` directory has been renamed to `src/legacy_composable_kernel` in [PR#3843](https://github.com/ROCm/MIOpen/pull/3843) to avoid confusion with [CK](https://github.com/ROCm/composable_kernel). These libraries are now referred to as `Static CK` or `static_ck` (the earliest one), `Legacy CK` or `legacy_ck` (the later one), and `CK` (the modern version), respectively.
 
 ## Usage of Libraries in MIOpen
 
-`static_composable_kernel` is being used for convolutions (13 solvers) and for reduction (disabled by default). Old `composable_kernel` (`legacy_ck`) is being used in one convolution solver (disabled due to SWDEV-411729) and also for reduction (used by default). New `CK` is being used for convolutions (several solvers) and for layernorm (2 solvers).
+`Static CK` is being used for convolutions (13 solvers). `Legacy CK` is being used in one convolution solver (disabled due to SWDEV-411729) and also for reduction. New `CK` is being used for convolutions (several solvers) and for layernorm (2 solvers).
 
-All static convolution solvers based on `static_composable_kernel` are disabled by default for devices newer than `mi200` and `gfx10`.
+All static convolution solvers based on `Static CK` are disabled by default for devices newer than `mi200` and `gfx10`.
