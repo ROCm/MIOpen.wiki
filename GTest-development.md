@@ -71,7 +71,10 @@ This is a list of recommendations for GTests development (either fixing current 
   For example, right now 198 AddLayerNorm tests take around 20s to skip, but if we move skip routine at the beginning of the `SetUp`, it takes 1ms.
 
 * <a name="hdr">Do not use headers if there is no intention to include it into multiple cpp files</a>.
-  Use anonymous namespace for all the helper functions in cpp file.
+
+* <a name="anonymous-namespace">Use anonymous namespace for all the helper functions in cpp file</a>.
+
+  * **NOTE**: however, due to an apparent bug in cppcheck, **most gtest macros must be _outside_ the anonymous namespace**.
 
 * <a name="cases">Appropriately use `testing::Values`, `testing::ValuesIn`, etc</a>.
   See https://google.github.io/googletest/reference/testing.html#param-generators
