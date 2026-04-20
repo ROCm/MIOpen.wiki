@@ -12,11 +12,13 @@ This is a list of recommendations for GTests development (either fixing current 
   - `Full` is for the main set of tests
   - `Perf` is for dedicated performance tests
   
-  TESTSUITE_NAME = [HW_TYPE]\_[NAME]\_[DATATYPE]<br />
+  TESTSUITE_NAME = [HW_TYPE]\_[NAME]\_[CONTEXT]<br />
   HW_TYPE = {_CPU|GPU_}<br />
   - `CPU` is for the tests which do not require GPU and do not verify kernels
   
-  DATATYPE = {_FP8..64|BFP16|BFP8|I64|I32|I16|I8|NONE_}<br />
+  CONTEXT = {_FP8..64|BFP16|BFP8|I64|I32|I16|I8|NONE|SYS_}<br />
+  - Defines the primary type for datatype-specific tests
+  - `SYS` is for tests which operate at the system level
   - `NONE` is for the tests which are datatype agnostic, they must have `CPU` prefix, like db tests or similar
   
   NAME = {_ALGORITHM_DIRECTION|AnyOtherTestNamePattern_}<br />
@@ -28,7 +30,7 @@ This is a list of recommendations for GTests development (either fixing current 
   INSTANTIATE_TEST_SUITE_P(Smoke, GPU_Mha_fwd_FP32, testing::ValuesIn(GenSmokeTestCases()));
   INSTANTIATE_TEST_SUITE_P(Full, GPU_Mha_fwd_FP32, testing::ValuesIn(GenFullTestCases()));
   ```
-  Will result in the following testname
+  Will result in the following test names:
   ```
   Smoke/GPU_Mha_fwd_FP32.Test/0
   ...
@@ -60,15 +62,16 @@ This is a list of recommendations for GTests development (either fixing current 
 * <a name="hw-skip">TestSuite/TestCase must detect compatible HW and automatically skip non-compatible</a>.
   See [#2675](https://github.com/ROCm/MIOpen/issues/2675) and [#2605](https://github.com/ROCm/MIOpen/pull/2605)
 
-* <a name="expect">Use `EXPECT_` macro for non-fatal checks</a>.
+* <a name="expect">Use `EXPECT_` macros for non-fatal checks</a>.
   For the cases when we want to continue the test even if the check failed (for example, various numeric checks).
 
-* <a name="assert">Use `ASSERT_` macro for fatal check</a>. 
-  For the cases when we can't continue the test execution or the test execution does not make sense (for example, failed handle creation).
+* <a name="assert">Use `ASSERT_` macros for fatal check</a>. 
+  ASSERT_* aborts the current test __case__. For the cases when we can't continue the test execution or the test execution does not make sense (for example, failed handle creation).
 
 * <a name="early-skip">Exit from the test as early as possible</a>.
-  Any test skipping functionality must reside in `void SetUp() override`.
+  Any test skipping functionality should be done before any major allocations such as `tensor` instantiations.
   For example, right now 198 AddLayerNorm tests take around 20s to skip, but if we move skip routine at the beginning of the `SetUp`, it takes 1ms.
+  `void SetUp() override` is a good place; however, be aware that `GTEST_SKIP()` only calls `return` from the current function, and does not abort the test. It is up to the developer to detect the skip later and prevent running code that is unneeded and/or invalid due to skipped initialization.
 
 * <a name="hdr">Do not use headers if there is no intention to include it into multiple cpp files</a>.
 
